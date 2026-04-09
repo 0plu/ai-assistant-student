@@ -1,0 +1,20 @@
+.h3-style {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 16rpx 0;
+  line-height: 1.5;
+}
+
+.p-style {
+  /* 段落上下外边距（浏览器p标签默认margin: 1em 0） */
+  margin-top: 32rpx;
+  margin-bottom: 32rpx;
+  /* 行高（提升可读性，默认p标签行高约1.15） */
+  line-height: 1.5;
+  /* 字体大小（和默认文字一致） */
+  font-size: 28rpx;
+  /* 字体家族（适配小程序） */
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  /* 盒模型（防止padding撑宽） */
+  box-sizing: border-box;
+}

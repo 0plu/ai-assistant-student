@@ -1,0 +1,114 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^uni-(.*)": "@dcloudio/uni-ui/lib/uni-$1/uni-$1.vue"
+    }
+  },
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "white",
+        "navigationBarTitleText": "首页"
+      }
+    },
+    {
+      "path": "pages/login/login",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "white",
+        "navigationBarTitleText": "登录页"
+      }
+    },
+    {
+      "path": "pages/profile/profile",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "white",
+        "navigationBarTitleText": "个人页"
+      }
+    },
+    {
+      "path": "pages/details/details",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "white",
+        "navigationBarTitleText": "个人详情"
+      }
+    },
+    {
+      "path": "pages/advisor/advisor",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "white",
+        "navigationBarTitleText": "导师选择"
+      }
+    },
+    {
+      "path": "pages/teacher-detail/teacher-detail",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "white",
+        "navigationBarTitleText": "老师详情"
+      }
+    },
+    {
+      "path": "pages/scan-checkin/scan-checkin",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "white",
+        "navigationBarTitleText": "扫码"
+      }
+    },
+    {
+      "path": "pages/scan/scan",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "white",
+        "navigationBarTitleText": "签到"
+      }
+    },
+    {
+      "path": "pages/meeting-details/meeting-details",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "white",
+        "navigationBarTitleText": "会议详情"
+      }
+    }
+  ],
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#1a73e8",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "iconPath": "static/tabs/meeting.png",
+        "selectedIconPath": "static/tabs/meeting_selected.png",
+        "text": "会议"
+      },
+      {
+        "pagePath": "pages/scan/scan",
+        "text": "签到",
+        "iconPath": "static/tabs/scan.png",
+        "selectedIconPath": "static/tabs/scan_selected.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "iconPath": "static/tabs/profile.png",
+        "selectedIconPath": "static/tabs/profile_selected.png",
+        "text": "个人"
+      }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "uni-app",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  }
+}
