@@ -29,7 +29,7 @@ const studentId = ref(null);
 onMounted(async () => {
   const userId = uni.getStorageSync("userId");
   if (!userId) {
-    uni.reLaunch({ url: "/pages/login/index" });
+    uni.reLaunch({ url: "/pages/login/login" });
     return;
   }
   try {
@@ -48,18 +48,17 @@ onMounted(async () => {
 // 开始扫码
 const startScan = () => {
   uni.scanCode({
-    scanType: ["qrCode"],
+    scanType: ["qrCode"], // 只扫描二维码
     success: async (res) => {
       try {
-        const content = JSON.parse(res.result);
+        const content = JSON.parse(res.result); // 解析二维码内容
         const meetingId = content.meetingId;
         if (!meetingId) {
           uni.showToast({ title: "无效的二维码", icon: "none" });
           return;
         }
 
-        // 调用签到接口（PATCH）
-        const result = await studentCheckin(meetingId, studentId.value);
+        const result = await studentCheckin(meetingId, studentId.value); // 调用签到接口
         console.log("签到成功返回:", result);
         uni.showModal({
           title: "签到成功",
@@ -68,7 +67,9 @@ const startScan = () => {
         });
       } catch (err) {
         console.error("签到错误完整对象:", err);
-        if (err.message === "你不在该会议中" || err.statusCode === 404) {
+        if (err.statusCode === 409) {
+          uni.showToast({ title: "你已经签到过了", icon: "none" });
+        } else if (err.message === "你不在该会议中" || err.statusCode === 404) {
           uni.showToast({ title: "你不在该会议中", icon: "none" });
         } else {
           uni.showToast({ title: err.message || "签到失败", icon: "none" });

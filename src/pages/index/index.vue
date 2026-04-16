@@ -40,12 +40,14 @@
       <!-- 空状态 -->
       <view v-else class="empty-state">暂无会议记录</view>
     </scroll-view>
+    <RefreshButton :refresh-fn="onPullDownRefresh" />
   </view>
 </template>
 
 <script setup>
 import { ref, onMounted } from "vue";
 import CustomNavBar from "@/components/CustomNavBar.vue";
+import RefreshButton from "@/components/RefreshButton.vue";
 import { getStudentByUserId, getStudentMeetingsAPI } from "@/services/student";
 import { getAttendanceByMeetingAndStudent } from "@/services/attendance";
 

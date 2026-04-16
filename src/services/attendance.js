@@ -6,10 +6,10 @@ import { http } from "../utils/http";
 // 学生签到（改为 PATCH）
 // 学生签到（先查后改）
 export const studentCheckin = async (meetingId, studentId) => {
-  // 1. 查询考勤记录是否存在
+  // 1. 查询考勤记录是否存在，同时获取签到状态
   const records = await http({
     method: "GET",
-    url: `/attendance_records?meeting_id=eq.${meetingId}&student_id=eq.${studentId}&select=id`,
+    url: `/attendance_records?meeting_id=eq.${meetingId}&student_id=eq.${studentId}&select=id,status`,
   });
 
   if (!records || records.length === 0) {
@@ -18,7 +18,14 @@ export const studentCheckin = async (meetingId, studentId) => {
     throw error;
   }
 
-  // 2. 更新签到状态
+  // 2. 如果已经签到过，直接提示
+  if (records[0].status === "present") {
+    const error = new Error("你已经签到过了");
+    error.statusCode = 409;
+    throw error;
+  }
+
+  // 3. 更新签到状态
   return http({
     method: "PATCH",
     url: `/attendance_records?meeting_id=eq.${meetingId}&student_id=eq.${studentId}`,
